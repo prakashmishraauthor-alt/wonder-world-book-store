@@ -1,546 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wonder World Book Store — Indie Etsy-Style Bookshop &amp; Instant PDFs</title>
-  <meta name="description" content="Wonder World Book Store is an artisanal online bookshop offering curated print and instant PDF books across fiction, sci-fi, children's, and rare editions—complete with Goodreads links, verified ratings, and fast delivery." />
-
-  <!-- Google Fonts: Fraunces (Warm Artisanal Serif) & Inter (Clean Sans-Serif) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#e4f1e8',
-            surface: '#e6f4ea',
-            sand: '#dff2ee',
-            butter: '#faf0d7',
-            terracotta: '#d95f43',
-            'terracotta-dark': '#b84930',
-            amberwarm: '#f2a541',
-            ink: '#163329',
-            muted: '#355c4e',
-            line: '#7ab89a',
-            sage: '#1f7a5a',
-            pine: '#173f35',
-            goldcream: '#fdf8ee',
-          },
-          fontFamily: {
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    html, body {
-      min-height: 100%;
-      background-color: #c7e8d8;
-      background-image:
-        radial-gradient(at 12% 18%, rgba(245, 214, 152, 0.55) 0px, transparent 48%),
-        radial-gradient(at 88% 12%, rgba(196, 174, 235, 0.55) 0px, transparent 46%),
-        radial-gradient(at 82% 85%, rgba(114, 206, 175, 0.55) 0px, transparent 50%),
-        linear-gradient(135deg, #c7e8d8 0%, #a8ddc8 30%, #f5e6c8 65%, #e3d5f5 100%);
-      background-attachment: fixed;
-      color: #163329;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-
-    .font-artisan {
-      font-family: 'Fraunces', Georgia, serif;
-    }
-
-    /* Accessible Keyboard Focus Ring (ANAs) */
-    :focus-visible {
-      outline: 2px solid #d95f43;
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-
-    /* Rich Translucent Header */
-    .storybook-header {
-      background: rgba(27, 77, 62, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    /* Vibrant Hero Gradient */
-    .storybook-hero {
-      background: linear-gradient(120deg, #1b4d3e 0%, #1f6b56 48%, #a66a38 100%);
-    }
-
-    /* Colorful Modal Header Gradient */
-    .modal-header-grad {
-      background: linear-gradient(110deg, #173f35 0%, #1f6b56 65%, #2f7d65 100%);
-    }
-
-    /* Handcrafted Book Cover Spine Effect */
-    .book-cover {
-      box-shadow:
-        -4px 0 10px rgba(0, 0, 0, 0.16) inset,
-        4px 8px 18px rgba(22, 51, 41, 0.22);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .product-card {
-      background: linear-gradient(160deg, #e6f4ea 0%, #dff2ee 60%, #f7edd4 100%);
-      border: 1.5px solid #7ab89a;
-      box-shadow: 0 8px 22px rgba(23, 63, 53, 0.10);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-4px);
-      border-color: #1f7a5a;
-      box-shadow: 0 14px 30px rgba(23, 63, 53, 0.18);
-    }
-    .product-card:hover .book-cover {
-      transform: translateY(-4px) rotate(-0.8deg);
-      box-shadow:
-        -4px 0 10px rgba(0, 0, 0, 0.18) inset,
-        8px 14px 24px rgba(22, 51, 41, 0.26);
-    }
-
-    /* FAQ Accordion Chevron */
-    details summary::-webkit-details-marker {
-      display: none;
-    }
-    details[open] .faq-chevron {
-      transform: rotate(180deg);
-    }
-    .faq-chevron {
-      transition: transform 0.2s ease;
-    }
-
-    /* Hide scrollbar for horizontal category pills on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
-
-  <!-- Dynamic JSON-LD Structured Data for Answer Engine Optimization (AEO / Answer SEO) -->
-  <script type="application/ld+json" id="aeo-jsonld"></script>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta selection:text-white">
-
-  <!-- Skip Navigation Link (ANAs) -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-terracotta focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">
-    Skip to main content
-  </a>
-
-  <!-- Top Storefront Announcement Banner -->
-  <aside aria-label="Storefront highlights" class="bg-pine text-goldcream text-xs sm:text-sm py-2 px-4 text-center border-b border-line/30">
-    <p class="max-w-7xl mx-auto">
-      <span class="text-amberwarm font-semibold">Indie Bookshop Perks:</span> Instant PDF downloads + gift-wrapped print editions &bull; Every listing includes direct Goodreads links &amp; verified reader ratings.
-    </p>
-  </aside>
-
-  <!-- Primary Semantic Header -->
-  <header class="storybook-header sticky top-0 z-40 border-b border-line/40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
-        <!-- Brand Identity -->
-        <a href="#top" class="flex items-center gap-2.5 group shrink-0" aria-label="Wonder World Book Store Home">
-          <span class="w-10 h-10 rounded-full bg-terracotta text-goldcream flex items-center justify-center font-artisan font-bold text-xl shadow-sm group-hover:bg-terracotta-dark transition-colors" aria-hidden="true">W</span>
-          <div class="leading-tight">
-            <span class="block font-artisan font-bold text-xl text-goldcream tracking-tight">Wonder World</span>
-            <span class="block text-[11px] text-amberwarm uppercase tracking-wider font-medium">Indie Book Store &bull; PDF &amp; Print</span>
-          </div>
-        </a>
-
-        <!-- Live Search Bar -->
-        <form role="search" id="search-form" class="order-3 w-full md:order-2 md:w-auto md:flex-1 md:max-w-lg" onsubmit="return false;">
-          <label for="book-search" class="sr-only">Search books by title, author, category, or ISBN</label>
-          <div class="relative">
-            <input
-              type="search"
-              id="book-search"
-              placeholder="Search for indie fiction, PDFs, children's books, or authors..."
-              class="w-full pl-4 pr-11 py-2.5 text-sm bg-butter border-2 border-line hover:border-amberwarm focus:border-amberwarm rounded-full text-ink placeholder:text-muted shadow-xs transition-colors"
-            />
-            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" aria-hidden="true">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/>
-              </svg>
-            </span>
-          </div>
-        </form>
-
-        <!-- Action Buttons: Seller Upload, AEO Inspector, Cart -->
-        <div class="order-2 md:order-3 flex items-center gap-2">
-          <button
-            type="button"
-            id="open-upload-btn"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full shadow-xs transition-colors"
-            aria-haspopup="dialog"
-            aria-controls="upload-modal"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-            </svg>
-            <span class="hidden sm:inline">Add Book (PDF)</span>
-            <span class="sm:hidden">Upload</span>
-          </button>
-
-          <button
-            type="button"
-            id="open-inspector-btn"
-            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-goldcream bg-pine/80 hover:bg-pine border border-line/60 rounded-full transition-colors"
-            aria-haspopup="dialog"
-            aria-controls="inspector-modal"
-            title="Inspect Answer Engine SEO & Semantic HTML"
-          >
-            <svg class="w-4 h-4 text-amberwarm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-            </svg>
-            <span class="hidden lg:inline">AEO &amp; SEO</span>
-          </button>
-
-          <button
-            type="button"
-            id="open-cart-btn"
-            class="relative inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-ink bg-butter hover:bg-amberwarm/30 border border-amberwarm/70 rounded-full transition-colors"
-            aria-label="Open shopping cart"
-            aria-controls="cart-drawer"
-            aria-expanded="false"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-            </svg>
-            <span class="hidden sm:inline">Cart</span>
-            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-[11px] font-bold bg-terracotta text-white rounded-full">0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Accessible Category Pill Navigation (ANAs) -->
-      <nav aria-label="Bookstore categories" class="py-2.5 border-t border-line/30 overflow-x-auto no-scrollbar">
-        <ul id="category-pills" class="flex items-center gap-2 whitespace-nowrap">
-          <li><button type="button" data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-terracotta text-white shadow-sm transition-colors">All Books</button></li>
-          <li><button type="button" data-cat="Fiction" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#d8efe3] text-ink border border-line hover:bg-[#c3e6d4] transition-colors">Fiction</button></li>
-          <li><button type="button" data-cat="Sci-Fi & Fantasy" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#e5dbf7] text-[#2b1e4a] border border-[#b7a2de] hover:bg-[#d7c8f3] transition-colors">Sci-Fi &amp; Fantasy</button></li>
-          <li><button type="button" data-cat="Non-Fiction" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#f9e7c8] text-[#4a3010] border border-[#dfb575] hover:bg-[#f4d8ab] transition-colors">Non-Fiction</button></li>
-          <li><button type="button" data-cat="Children's" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#f9dce2] text-[#541f2d] border border-[#de9fae] hover:bg-[#f3c6d0] transition-colors">Children's</button></li>
-          <li><button type="button" data-cat="Rare & Vintage" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#d7ece8] text-[#17403a] border border-[#7bb5aa] hover:bg-[#c1e1db] transition-colors">Rare &amp; Vintage</button></li>
-          <li><button type="button" data-cat="Bundles" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#ece4cc] text-[#3f3518] border border-[#c4b481] hover:bg-[#e2d5b2] transition-colors">Bundles</button></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content Landmark -->
-  <main id="main-content" class="flex-1">
-
-    <!-- Vibrant Storybook Hero Banner -->
-    <section aria-labelledby="hero-title" class="storybook-hero text-goldcream border-b border-line/40 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div class="max-w-2xl space-y-4">
-            <nav aria-label="Breadcrumb" class="text-xs text-goldcream/80">
-              <ol class="flex items-center gap-1.5">
-                <li><a href="#top" class="hover:text-amberwarm hover:underline">Home</a></li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" class="text-amberwarm font-medium">Wonder World Book Store</li>
-              </ol>
-            </nav>
-
-            <h1 id="hero-title" class="font-artisan text-3xl sm:text-5xl font-bold text-goldcream leading-[1.12] tracking-tight">
-              Stories curated with heart, ready to read in print or instant PDF.
-            </h1>
-
-            <p class="text-sm sm:text-base text-goldcream/90 leading-relaxed">
-              Welcome to <strong class="text-amberwarm">Wonder World Book Store</strong>—an indie Etsy-style bookshop where readers discover beloved fiction, rare vintage finds, and instant digital PDFs. Every listing includes a verified star rating and a direct <strong class="text-amberwarm">Goodreads</strong> link.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#catalog" class="px-5 py-2.5 text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full shadow-md transition-colors">
-                Shop All Books
-              </a>
-              <button type="button" onclick="openUploadModal()" class="px-5 py-2.5 text-sm font-semibold text-ink bg-butter hover:bg-amberwarm/90 rounded-full shadow-md transition-colors">
-                Auto-Upload a PDF Book
-              </button>
-            </div>
-          </div>
-
-          <!-- Shop Stats Card (Etsy-style Indie Seller Badge) -->
-          <aside aria-label="Shop summary statistics" class="bg-butter/95 border-2 border-amberwarm/60 rounded-2xl p-6 shadow-lg w-full lg:w-80 shrink-0 text-ink">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-full bg-terracotta flex items-center justify-center font-artisan text-2xl font-bold text-goldcream shadow-sm" aria-hidden="true">W</div>
-              <div>
-                <p class="font-artisan font-semibold text-lg text-ink leading-tight">Wonder World Shop</p>
-                <p class="text-xs text-muted">Star Seller &bull; Rourkela &amp; Worldwide</p>
-              </div>
-            </div>
-            <dl class="grid grid-cols-3 gap-2 text-center border-t border-line pt-4">
-              <div>
-                <dt class="text-[11px] text-muted">Rating</dt>
-                <dd class="font-bold text-ink text-sm">4.9 ★</dd>
-              </div>
-              <div>
-                <dt class="text-[11px] text-muted">Catalog</dt>
-                <dd id="shop-book-count" class="font-bold text-ink text-sm">8</dd>
-              </div>
-              <div>
-                <dt class="text-[11px] text-muted">PDF Ready</dt>
-                <dd class="font-bold text-sage text-sm">Instant</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Storefront Product Grid -->
-    <section id="catalog" aria-labelledby="catalog-heading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <h2 id="catalog-heading" class="font-artisan text-2xl sm:text-3xl font-bold text-ink">Curated Indie Bookshelf</h2>
-          <p class="text-sm text-muted mt-1">Showing <span id="result-count" class="font-semibold text-ink">8</span> handcrafted listings &bull; Instant PDF &amp; Print available</p>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-muted">
-          <label for="sort-select" class="sr-only">Sort books</label>
-          <select id="sort-select" class="bg-butter border-2 border-line rounded-full px-3.5 py-2 text-xs font-semibold text-ink cursor-pointer shadow-xs">
-            <option value="featured">Sort: Featured</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="rating">Highest Rated</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Cards Grid -->
-      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- Empty Search State -->
-      <div id="empty-state" class="hidden text-center py-16 bg-surface border-2 border-dashed border-line rounded-2xl">
-        <p class="font-artisan text-2xl text-ink">No books match your search</p>
-        <p class="text-sm text-muted mt-1">Try a different title, author, or reset the category filter.</p>
-        <button type="button" id="reset-filters-btn" class="mt-4 px-5 py-2 text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full">Show All Books</button>
-      </div>
-    </section>
-
-    <!-- Answer Engine Optimization (AEO) FAQ Section -->
-    <section id="faq" aria-labelledby="faq-heading" class="bg-gradient-to-br from-[#cfe8dc]/85 via-[#f3e6ca]/75 to-[#dfd2f2]/80 border-t border-line py-14">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <header class="text-center mb-10">
-          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-goldcream bg-sage px-3 py-1 rounded-full">Answer Engine SEO Ready</span>
-          <h2 id="faq-heading" class="font-artisan text-3xl sm:text-4xl font-bold text-ink mt-3">Frequently Asked Questions</h2>
-          <p class="text-sm sm:text-base text-muted mt-2">Clear, direct answers about Wonder World Book Store, instant PDF uploads, and Goodreads reviews.</p>
-        </header>
-
-        <div class="space-y-3">
-          <details class="group bg-butter border-2 border-line rounded-2xl overflow-hidden shadow-xs" open>
-            <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-semibold text-ink hover:bg-sand/60 transition-colors">
-              <span>About Wonder World Book Store: What makes it special?</span>
-              <svg class="faq-chevron w-5 h-5 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-5 pt-2 text-sm text-muted leading-relaxed border-t border-line/60">
-              <strong class="text-ink">Wonder World Book Store</strong> is an indie, Etsy-style online bookstore offering both carefully packed physical editions and instant-download digital PDFs across Fiction, Sci-Fi &amp; Fantasy, Non-Fiction, Children's, Rare &amp; Vintage, and curated Bundles.
-            </div>
-          </details>
-
-          <details class="group bg-surface border-2 border-line rounded-2xl overflow-hidden shadow-xs">
-            <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-semibold text-ink hover:bg-sand/60 transition-colors">
-              <span>How does instant PDF download work?</span>
-              <svg class="faq-chevron w-5 h-5 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-5 pt-2 text-sm text-muted leading-relaxed border-t border-line/60">
-              Once you complete checkout, any book tagged with <strong>PDF</strong> provides an immediate download link to a DRM-free PDF file compatible with phones, tablets, laptops, and e-readers. Sellers can also use the <em>Add Book (PDF)</em> studio to auto-extract metadata from a PDF file and publish a new listing in seconds.
-            </div>
-          </details>
-
-          <details class="group bg-sand border-2 border-line rounded-2xl overflow-hidden shadow-xs">
-            <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-semibold text-ink hover:bg-butter/60 transition-colors">
-              <span>How do I find a book's Goodreads reviews?</span>
-              <svg class="faq-chevron w-5 h-5 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-5 pt-2 text-sm text-muted leading-relaxed border-t border-line/60">
-              Every book card and detail modal on Wonder World Book Store includes a direct <strong>“View on Goodreads”</strong> external link. The same link is also embedded in our Schema.org JSON-LD markup using the <code>sameAs</code> property for Answer Engines.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Semantic Footer -->
-  <footer class="bg-pine text-goldcream border-t border-line/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div>
-          <span class="font-artisan text-xl font-bold text-amberwarm">Wonder World Book Store</span>
-          <p class="text-sm text-goldcream/80 mt-2 leading-relaxed">
-            Warm, handcrafted indie storefront built with semantic HTML5, Accessible Navigation Architecture (ANAs), and live Answer Engine SEO.
-          </p>
-        </div>
-        <nav aria-label="Footer categories">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-amberwarm/90 mb-3">Shop</h3>
-          <ul class="space-y-2 text-sm text-[#b9e0cf]">
-            <li><button type="button" onclick="setCategory('Fiction')" class="hover:text-goldcream transition-colors">Fiction</button></li>
-            <li><button type="button" onclick="setCategory('Sci-Fi & Fantasy')" class="hover:text-goldcream transition-colors">Sci-Fi &amp; Fantasy</button></li>
-            <li><button type="button" onclick="setCategory('Children\'s')" class="hover:text-goldcream transition-colors">Children's Books</button></li>
-            <li><button type="button" onclick="setCategory('Rare & Vintage')" class="hover:text-goldcream transition-colors">Rare &amp; Vintage</button></li>
-          </ul>
-        </nav>
-        <nav aria-label="Footer resources">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-amberwarm/90 mb-3">Store Tools</h3>
-          <ul class="space-y-2 text-sm text-[#b9e0cf]">
-            <li><button type="button" onclick="openUploadModal()" class="hover:text-goldcream transition-colors">Auto PDF Upload Studio</button></li>
-            <li><button type="button" onclick="openInspector()" class="hover:text-goldcream transition-colors">AEO &amp; SEO Inspector</button></li>
-            <li><a href="#faq" class="hover:text-goldcream transition-colors">FAQs &amp; Policies</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-amberwarm/90 mb-3">Standards Included</h3>
-          <ul class="space-y-2 text-sm text-[#b9e0cf]">
-            <li>&#10003; Live Schema.org JSON-LD</li>
-            <li>&#10003; Goodreads <code>sameAs</code> Links</li>
-            <li>&#10003; Accessible Landmarks (ANAs)</li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-line/25 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-goldcream/75">
-        <p>&copy; 2026 Wonder World Book Store. All rights reserved.</p>
-        <p>Etsy-style indie storefront demo with Auto PDF Upload &amp; AEO.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =================================================================
-       AUTO PDF UPLOAD & SELLER LISTING STUDIO MODAL
-  ================================================================== -->
-  <div id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine/70 backdrop-blur-xs">
-    <div class="bg-cream border-2 border-line rounded-3xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="modal-header-grad flex items-center justify-between px-6 py-4 border-b border-line/40 text-goldcream">
-        <div>
-          <h2 id="upload-title" class="font-artisan text-xl sm:text-2xl font-bold text-goldcream">Auto PDF Upload &amp; Seller Studio</h2>
-          <p class="text-xs text-goldcream/85">Drop a PDF to auto-extract metadata, customize the cover, and publish live to Wonder World.</p>
-        </div>
-        <button type="button" id="close-upload-btn" class="p-2 text-goldcream/80 hover:text-goldcream rounded-full hover:bg-white/10" aria-label="Close upload studio">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <form id="upload-form" class="p-6 overflow-y-auto space-y-6 bg-cream">
-        <!-- Drag & Drop PDF Zone -->
-        <div id="drop-zone" class="relative border-2 border-dashed border-terracotta/70 hover:border-terracotta bg-butter rounded-2xl p-6 text-center cursor-pointer transition-colors">
-          <input type="file" id="pdf-input" accept=".pdf" class="sr-only" />
-          <div class="mx-auto w-12 h-12 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mb-3">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-            </svg>
-          </div>
-          <p class="font-semibold text-sm text-ink">Drag &amp; drop a book PDF here, or <span class="text-terracotta underline">browse files</span></p>
-          <p id="pdf-file-status" class="text-xs text-muted mt-1">Simulated auto-extraction reads filename, size, and suggests price, pages &amp; description.</p>
-
-          <!-- Progress Bar -->
-          <div id="extract-progress-wrap" class="hidden mt-4 max-w-md mx-auto">
-            <div class="flex justify-between text-[11px] font-medium text-muted mb-1">
-              <span id="extract-step-label">Analyzing PDF metadata...</span>
-              <span id="extract-pct">0%</span>
-            </div>
-            <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
-              <div id="extract-bar" class="h-full bg-terracotta transition-all duration-150" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cover Preview + Editable Metadata Fields -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <!-- Left: Cover Studio -->
-          <div class="md:col-span-4 space-y-3">
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted">Cover Preview</p>
-            <div id="cover-preview-box" class="book-cover w-full max-w-[180px] mx-auto md:mx-0 aspect-[2/3] rounded-r-lg rounded-l-sm bg-gradient-to-br from-[#D95D39] to-[#7F2F1B] text-white p-4 flex flex-col justify-between overflow-hidden">
-              <span id="preview-author" class="text-[10px] uppercase tracking-widest opacity-90 truncate">Author Name</span>
-              <div class="border-t border-b border-white/30 py-3">
-                <span id="preview-title" class="font-artisan text-base font-bold leading-snug block line-clamp-4">Your Book Title</span>
-              </div>
-              <span class="text-[9px] uppercase tracking-wider opacity-80">Wonder World PDF</span>
-            </div>
-            <label class="block text-center md:text-left">
-              <span class="text-xs font-medium text-terracotta hover:underline cursor-pointer">Upload custom cover image</span>
-              <input type="file" id="cover-input" accept="image/*" class="sr-only" />
-            </label>
-          </div>
-
-          <!-- Right: Auto-Populated Form Fields -->
-          <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="sm:col-span-2">
-              <label for="f-title" class="block text-xs font-semibold text-ink mb-1">Book Title *</label>
-              <input type="text" id="f-title" required placeholder="e.g. The Whispering Library" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
-            </div>
-            <div>
-              <label for="f-author" class="block text-xs font-semibold text-ink mb-1">Author *</label>
-              <input type="text" id="f-author" required placeholder="e.g. Maya Kapoor" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
-            </div>
-            <div>
-              <label for="f-category" class="block text-xs font-semibold text-ink mb-1">Category</label>
-              <select id="f-category" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink">
-                <option value="Fiction">Fiction</option>
-                <option value="Sci-Fi & Fantasy">Sci-Fi &amp; Fantasy</option>
-                <option value="Non-Fiction">Non-Fiction</option>
-                <option value="Children's">Children's</option>
-                <option value="Rare & Vintage">Rare &amp; Vintage</option>
-                <option value="Bundles">Bundles</option>
-              </select>
-            </div>
-            <div>
-              <label for="f-price" class="block text-xs font-semibold text-ink mb-1">Price (USD) *</label>
-              <input type="number" id="f-price" step="0.01" min="0" required placeholder="14.99" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
-            </div>
-            <div>
-              <label for="f-rating" class="block text-xs font-semibold text-ink mb-1">Star Rating (1–5)</label>
-              <input type="number" id="f-rating" step="0.1" min="1" max="5" value="4.8" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
-            </div>
-            <div>
-              <label for="f-pages" class="block text-xs font-semibold text-ink mb-1">Est. Pages</label>
-              <input type="number" id="f-pages" min="1" placeholder="280" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
-            </div>
-            <div>
-              <label for="f-size" class="block text-xs font-semibold text-ink mb-1">PDF File Size</label>
-              <input type="text" id="f-size" placeholder="4.2 MB" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
-            </div>
+<!-- ... existing code ... -->
             <div class="sm:col-span-2">
               <label for="f-goodreads" class="block text-xs font-semibold text-ink mb-1">Goodreads Link</label>
               <input type="url" id="f-goodreads" placeholder="https://www.goodreads.com/search?q=..." class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
+            </div>
+            <div class="sm:col-span-2 bg-sand/80 border border-line rounded-2xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="f-drive-url" class="block text-xs font-bold text-ink">Google Drive PDF Share Link (Recommended)</label>
+                <span id="drive-parse-badge" class="hidden text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400"></span>
+              </div>
+              <input
+                type="url"
+                id="f-drive-url"
+                placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
+                class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink"
+              />
+              <details class="text-[11px] text-muted bg-butter/80 border border-line/70 rounded-xl px-3 py-2">
+                <summary class="cursor-pointer font-semibold text-sage hover:underline">How to get your Google Drive link</summary>
+                <ol class="list-decimal list-inside mt-1.5 space-y-1 leading-relaxed">
+                  <li>Upload your book PDF to <strong>Google Drive</strong>.</li>
+                  <li>Right-click the file &rarr; <strong>Share</strong> &rarr; <strong>Share</strong>.</li>
+                  <li>Under <em>General access</em>, switch to <strong>Anyone with the link</strong> (Viewer).</li>
+                  <li>Click <strong>Copy link</strong> and paste it above. Wonder World auto-extracts the File ID for in-page preview &amp; direct download.</li>
+                </ol>
+              </details>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="f-cover-url" class="block text-xs font-semibold text-ink mb-1">Optional Cover Image URL</label>
+              <input type="url" id="f-cover-url" placeholder="https://example.com/book-cover.jpg (or upload image on the left)" class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink" />
             </div>
             <div class="sm:col-span-2">
               <label for="f-desc" class="block text-xs font-semibold text-ink mb-1">Description *</label>
               <textarea id="f-desc" rows="3" required placeholder="Short, answer-friendly summary of the book..." class="w-full px-3 py-2 text-sm bg-butter border border-line rounded-xl text-ink"></textarea>
             </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-line">
-          <button type="button" onclick="closeUploadModal()" class="px-4 py-2 text-sm font-medium text-ink bg-sand hover:bg-line/40 border border-line rounded-full">Cancel</button>
-          <button type="submit" class="px-6 py-2.5 text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full shadow-xs">Publish to Storefront</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =================================================================
-       BOOK DETAIL MODAL (Semantic <dl>/<dt>/<dd>)
-  ================================================================== -->
+<!-- ... existing code ... -->
   <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine/70 backdrop-blur-xs">
     <div class="bg-cream border-2 border-line rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
       <button type="button" id="close-detail-btn" class="absolute top-4 right-4 p-2 text-muted hover:text-ink rounded-full hover:bg-sand" aria-label="Close book details">
@@ -551,536 +43,97 @@
   </div>
 
   <!-- =================================================================
-       AEO & SEMANTIC HTML INSPECTOR MODAL
+       GOOGLE DRIVE PDF PREVIEW MODAL
   ================================================================== -->
-  <div id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="inspector-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine/70 backdrop-blur-xs">
-    <div class="bg-cream border-2 border-line rounded-3xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="modal-header-grad flex items-center justify-between px-6 py-4 border-b border-line/40 text-goldcream">
-        <div>
-          <h2 id="inspector-title" class="font-artisan text-xl font-bold text-goldcream">AEO &amp; Semantic HTML Inspector</h2>
-          <p class="text-xs text-goldcream/85">Live audit of Schema.org JSON-LD &amp; Accessible Navigation Architecture (ANAs)</p>
+  <div id="pdf-preview-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-preview-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-6 bg-pine/80 backdrop-blur-xs">
+    <div class="bg-cream border-2 border-line rounded-3xl shadow-2xl max-w-4xl w-full h-[88vh] flex flex-col overflow-hidden">
+      <div class="modal-header-grad flex items-center justify-between gap-3 px-5 py-3.5 border-b border-line/40 text-goldcream">
+        <div class="min-w-0">
+          <h2 id="pdf-preview-title" class="font-artisan text-lg sm:text-xl font-bold text-goldcream truncate">PDF Preview</h2>
+          <p class="text-[11px] text-goldcream/80">Streamed directly from Google Drive</p>
         </div>
-        <button type="button" id="close-inspector-btn" class="p-2 text-goldcream/80 hover:text-goldcream rounded-full hover:bg-white/10" aria-label="Close inspector">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="pdf-preview-download-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 text-xs font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full transition-colors">
+            Download PDF &#8595;
+          </a>
+          <button type="button" id="close-pdf-preview-btn" class="p-2 text-goldcream/80 hover:text-goldcream rounded-full hover:bg-white/10" aria-label="Close PDF preview">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="p-6 overflow-y-auto space-y-6">
-        <div class="flex items-center justify-between bg-butter border-2 border-line rounded-2xl p-4">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sage">Answer Engine Readiness Score</p>
-            <p class="text-sm text-muted mt-0.5">All core landmarks, Goodreads <code>sameAs</code> links, and FAQ schemas are active.</p>
-          </div>
-          <span class="font-artisan text-3xl font-bold text-sage">98/100</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-          <div class="flex items-center gap-2 bg-surface border border-line rounded-xl px-3 py-2"><span class="text-sage font-bold">&#10003;</span> <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> landmarks</div>
-          <div class="flex items-center gap-2 bg-surface border border-line rounded-xl px-3 py-2"><span class="text-sage font-bold">&#10003;</span> <code>&lt;nav aria-label="..."&gt;</code> + Skip link</div>
-          <div class="flex items-center gap-2 bg-surface border border-line rounded-xl px-3 py-2"><span class="text-sage font-bold">&#10003;</span> <code>&lt;dl&gt;/&lt;dt&gt;/&lt;dd&gt;</code> bibliographic metadata</div>
-          <div class="flex items-center gap-2 bg-surface border border-line rounded-xl px-3 py-2"><span class="text-sage font-bold">&#10003;</span> <code>&lt;details&gt;/&lt;summary&gt;</code> FAQPage schema</div>
-          <div class="flex items-center gap-2 bg-surface border border-line rounded-xl px-3 py-2"><span class="text-sage font-bold">&#10003;</span> Dynamic <code>Book</code> JSON-LD on PDF upload</div>
-          <div class="flex items-center gap-2 bg-surface border border-line rounded-xl px-3 py-2"><span class="text-sage font-bold">&#10003;</span> Goodreads <code>sameAs</code> external links</div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink">Live Embedded JSON-LD Schema</h3>
-            <button type="button" id="copy-schema-btn" class="text-xs font-semibold text-terracotta hover:underline">Copy JSON-LD</button>
-          </div>
-          <pre id="schema-preview" class="bg-pine text-amber-100 text-xs p-4 rounded-2xl overflow-x-auto max-h-72 leading-relaxed font-mono"></pre>
-        </div>
+      <div class="flex-1 bg-sand relative">
+        <iframe id="pdf-preview-iframe" title="Google Drive PDF Preview" class="w-full h-full border-0" allow="autoplay"></iframe>
       </div>
     </div>
   </div>
-
-  <!-- =================================================================
-       SLIDE-OVER SHOPPING CART DRAWER
-  ================================================================== -->
-  <div id="cart-backdrop" class="fixed inset-0 bg-pine/60 backdrop-blur-xs z-50 hidden" aria-hidden="true"></div>
-  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l-2 border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="modal-header-grad flex items-center justify-between px-6 py-4 border-b border-line/40 text-goldcream">
-      <h2 id="cart-title" class="font-artisan text-xl font-bold text-goldcream">Your Wonder World Bag</h2>
-      <button type="button" id="close-cart-btn" class="p-2 text-goldcream/80 hover:text-goldcream rounded-full hover:bg-white/10" aria-label="Close cart">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-3 bg-cream"></div>
-
-    <div class="border-t-2 border-line px-6 py-5 bg-sand space-y-3">
-      <div class="flex justify-between text-sm">
-        <span class="text-muted">Subtotal</span>
-        <span id="cart-subtotal" class="font-semibold text-ink">$0.00</span>
-      </div>
-      <div class="flex justify-between text-sm">
-        <span class="text-muted">Estimated Tax (5%)</span>
-        <span id="cart-tax" class="font-medium text-ink">$0.00</span>
-      </div>
-      <div class="flex justify-between text-base font-bold text-ink border-t border-line pt-2.5">
-        <span>Total</span>
-        <span id="cart-total" class="font-artisan text-xl text-terracotta">$0.00</span>
-      </div>
-      <button type="button" id="checkout-btn" class="w-full py-3 text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-        Complete Mock Checkout
-      </button>
-      <div id="checkout-msg" class="hidden p-3 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs leading-relaxed">
-        <strong>Order Confirmed!</strong> Your instant PDF links are ready, and any print editions will ship within 24 hours.
-      </div>
-    </div>
-  </aside>
-
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-pine text-goldcream border border-amberwarm/50 text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
-    Added to cart
-  </div>
-
-  <script>
-    // Pre-populated Indie Catalog (8 Diverse Books)
-    const BOOKS = [
-      {
-        id: 1,
-        title: "The Cinnamon Bookshop",
-        author: "Ananya Sen",
-        category: "Fiction",
-        price: 16.50,
-        oldPrice: 21.00,
-        rating: 4.9,
-        reviews: 342,
-        format: "PDF + Print",
-        pages: 318,
-        pdfSize: "4.6 MB",
-        isbn: "978-1-9848-1204-5",
-        publisher: "Wonder World Press",
-        gradient: "from-[#D95D39] to-[#7A2A14]",
-        goodreads: "https://www.goodreads.com/search?q=The+Cinnamon+Bookshop+Ananya+Sen",
-        description: "A heartwarming story about a cozy corner bookstore where handwritten margin notes connect two strangers across a rainy monsoon season.",
-        coverDataUrl: null
-      },
-      {
-        id: 2,
-        title: "Starlight Cartography",
-        author: "Liam O'Connor",
-        category: "Sci-Fi & Fantasy",
-        price: 19.00,
-        oldPrice: null,
-        rating: 4.8,
-        reviews: 215,
-        format: "PDF + Print",
-        pages: 412,
-        pdfSize: "6.1 MB",
-        isbn: "978-0-7653-8912-1",
-        publisher: "Astrolabe Indie",
-        gradient: "from-[#2C3E50] to-[#111827]",
-        goodreads: "https://www.goodreads.com/search?q=Starlight+Cartography+Liam+OConnor",
-        description: "An apprentice navigator discovers a living star map hidden inside an antique brass sextant, setting off a voyage beyond the known nebulae.",
-        coverDataUrl: null
-      },
-      {
-        id: 3,
-        title: "Slow Mornings, Deep Work",
-        author: "Clara Lindqvist",
-        category: "Non-Fiction",
-        price: 14.00,
-        oldPrice: 18.00,
-        rating: 4.7,
-        reviews: 189,
-        format: "Instant PDF",
-        pages: 224,
-        pdfSize: "3.2 MB",
-        isbn: "978-0-5932-4410-1",
-        publisher: "Hearth & Page",
-        gradient: "from-[#2F5D50] to-[#132A23]",
-        goodreads: "https://www.goodreads.com/search?q=Slow+Mornings+Deep+Work+Clara+Lindqvist",
-        description: "A calm, practical handbook on building mindful morning routines, protecting creative focus, and reclaiming quiet hours in a noisy world.",
-        coverDataUrl: null
-      },
-      {
-        id: 4,
-        title: "The Paper Dragon's Tea Party",
-        author: "Mei-Ling Zhou",
-        category: "Children's",
-        price: 12.50,
-        oldPrice: null,
-        rating: 4.9,
-        reviews: 410,
-        format: "PDF + Print",
-        pages: 48,
-        pdfSize: "8.4 MB",
-        isbn: "978-1-5247-7821-0",
-        publisher: "Little Lantern Books",
-        gradient: "from-[#E09F3E] to-[#9E2A2B]",
-        goodreads: "https://www.goodreads.com/search?q=The+Paper+Dragons+Tea+Party",
-        description: "An illustrated bedtime tale following Pip the origami dragon as he invites forest friends for chamomile tea and origami adventures.",
-        coverDataUrl: null
-      },
-      {
-        id: 5,
-        title: "Botanical Prints of 1894",
-        author: "Arthur Pendelton",
-        category: "Rare & Vintage",
-        price: 28.00,
-        oldPrice: 36.00,
-        rating: 4.9,
-        reviews: 96,
-        format: "Restored PDF",
-        pages: 186,
-        pdfSize: "18.5 MB",
-        isbn: "978-0-4862-9014-8",
-        publisher: "Archive Folio Co.",
-        gradient: "from-[#586F50] to-[#283618]",
-        goodreads: "https://www.goodreads.com/search?q=Botanical+Prints+1894",
-        description: "High-resolution restored plates of 19th-century Himalayan wildflowers and ferns, accompanied by original naturalist field notes.",
-        coverDataUrl: null
-      },
-      {
-        id: 6,
-        title: "Cozy Rainy Day Trio",
-        author: "Wonder World Curators",
-        category: "Bundles",
-        price: 34.00,
-        oldPrice: 48.00,
-        rating: 4.8,
-        reviews: 158,
-        format: "3-Book PDF Bundle",
-        pages: 860,
-        pdfSize: "14.2 MB",
-        isbn: "978-1-9990-0011-2",
-        publisher: "Wonder World Press",
-        gradient: "from-[#6D4C41] to-[#3E2723]",
-        goodreads: "https://www.goodreads.com/search?q=cozy+mystery+indie+books",
-        description: "Save 30% with our bestselling bundle of three heartwarming indie novels handpicked for blankets, tea, and weekend reading.",
-        coverDataUrl: null
-      },
-      {
-        id: 7,
-        title: "Clockwork Gardens",
-        author: "Julian Thorne",
-        category: "Sci-Fi & Fantasy",
-        price: 17.50,
-        oldPrice: null,
-        rating: 4.7,
-        reviews: 274,
-        format: "PDF + Print",
-        pages: 364,
-        pdfSize: "5.3 MB",
-        isbn: "978-0-3164-5521-3",
-        publisher: "Brass Leaf Press",
-        gradient: "from-[#4A4E69] to-[#22223B]",
-        goodreads: "https://www.goodreads.com/search?q=Clockwork+Gardens+Julian+Thorne",
-        description: "In a sunlit city powered by botanical engines, a young watchmaker discovers a hidden greenhouse that could save the harvest.",
-        coverDataUrl: null
-      },
-      {
-        id: 8,
-        title: "Letters to a Young Baker",
-        author: "Sofia Moretti",
-        category: "Non-Fiction",
-        price: 15.00,
-        oldPrice: 19.50,
-        rating: 4.8,
-        reviews: 132,
-        format: "Instant PDF",
-        pages: 196,
-        pdfSize: "7.8 MB",
-        isbn: "978-0-3995-8210-4",
-        publisher: "Warm Oven Editions",
-        gradient: "from-[#B56576] to-[#6D597A]",
-        goodreads: "https://www.goodreads.com/search?q=Letters+to+a+Young+Baker+Sofia+Moretti",
-        description: "Part memoir, part sourdough notebook—twelve illustrated letters celebrating patience, flour-dusted mornings, and handmade bread.",
-        coverDataUrl: null
-      }
-    ];
-
+<!-- ... existing code ... -->
     let activeCategory = "All";
     let searchQuery = "";
     let sortBy = "featured";
     let cart = {};
     let uploadedCoverDataUrl = null;
+    const STORAGE_KEY = "wonderworld_custom_books_v1";
+
+    // Parse Google Drive Share URL -> FILE_ID, Preview URL, Direct Download URL
+    function parseGoogleDriveUrl(url) {
+      if (!url || typeof url !== "string") return null;
+      const trimmed = url.trim();
+      const match =
+        trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (!match || !match[1]) return null;
+      const fileId = match[1];
+      return {
+        fileId,
+        shareUrl: trimmed,
+        previewUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+        downloadUrl: `https://drive.google.com/uc?export=download&id=${fileId}`
+      };
+    }
+
+    // Load Persisted Custom Books from localStorage
+    function loadSavedBooks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved) && saved.length > 0) {
+          BOOKS.unshift(...saved);
+        }
+      } catch (err) {
+        console.warn("Could not load saved books from localStorage:", err);
+      }
+    }
+
+    // Save Custom Books to localStorage
+    function persistCustomBooks() {
+      try {
+        const customOnly = BOOKS.filter(b => b.isCustom);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customOnly));
+      } catch (err) {
+        console.warn("Could not save books to localStorage:", err);
+      }
+    }
 
     // Helpers
-    const formatPrice = (n) => `$${Number(n).toFixed(2)}`;
-    const showToast = (msg) => {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("opacity-0");
-      setTimeout(() => t.classList.add("opacity-0"), 2200);
-    };
-
-    // Dynamically Build & Update JSON-LD Schema (AEO)
-    function updateJSONLD() {
-      const schema = {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "BookStore",
-            "@id": "https://wonderworldbooks.example/#store",
-            "name": "Wonder World Book Store",
-            "url": "https://wonderworldbooks.example",
-            "description": "Indie Etsy-style online bookstore offering print and instant PDF books with verified ratings and Goodreads links.",
-            "priceRange": "$",
-            "currenciesAccepted": "USD",
-            "address": { "@type": "PostalAddress", "addressLocality": "Rourkela", "addressRegion": "Odisha", "addressCountry": "IN" }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wonderworldbooks.example/" },
-              { "@type": "ListItem", "position": 2, "name": "Wonder World Book Store", "item": "https://wonderworldbooks.example/#catalog" }
-            ]
-          },
-          {
-            "@type": "ItemList",
-            "name": "Wonder World Book Catalog",
-            "numberOfItems": BOOKS.length,
-            "itemListElement": BOOKS.map((b, idx) => ({
-              "@type": "ListItem",
-              "position": idx + 1,
-              "item": {
-                "@type": "Book",
-                "name": b.title,
-                "author": { "@type": "Person", "name": b.author },
-                "isbn": b.isbn,
-                "numberOfPages": b.pages,
-                "genre": b.category,
-                "description": b.description,
-                "sameAs": b.goodreads,
-                "aggregateRating": { "@type": "AggregateRating", "ratingValue": String(b.rating), "reviewCount": String(b.reviews) },
-                "offers": { "@type": "Offer", "price": String(b.price), "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
-              }
-            }))
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "About Wonder World Book Store: What makes it special?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Wonder World Book Store is an indie, Etsy-style online bookstore offering carefully packed print editions and instant-download PDFs across Fiction, Sci-Fi & Fantasy, Non-Fiction, Children's, Rare & Vintage, and Bundles." }
-              },
-              {
-                "@type": "Question",
-                "name": "How does instant PDF download work?",
-                "acceptedAnswer": { "@type": "Answer", "text": "After checkout, PDF titles provide immediate DRM-free downloads compatible with phones, tablets, laptops, and e-readers. Sellers can also auto-upload PDFs to publish listings instantly." }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I find a book's Goodreads reviews?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Every book card and detail modal includes a direct View on Goodreads external link, also embedded in our JSON-LD schema via sameAs." }
-              }
-            ]
-          }
-        ]
-      };
-      document.getElementById("aeo-jsonld").textContent = JSON.stringify(schema, null, 2);
-      document.getElementById("shop-book-count").textContent = BOOKS.length;
-    }
-
-    // Render Cover HTML (Custom Uploaded Image or Stylized SVG/CSS Book Cover)
-    function renderCoverHTML(book, sizeClass = "w-full aspect-[2/3]") {
-      if (book.coverDataUrl) {
-        return `<img src="${book.coverDataUrl}" alt="Cover of ${book.title}" class="book-cover ${sizeClass} object-cover rounded-r-lg rounded-l-sm" />`;
-      }
-      return `
-        <div class="book-cover ${sizeClass} rounded-r-lg rounded-l-sm bg-gradient-to-br ${book.gradient} text-white p-4 flex flex-col justify-between overflow-hidden">
-          <span class="text-[10px] uppercase tracking-widest opacity-85 truncate">${book.author}</span>
-          <div class="border-t border-b border-white/25 py-3">
-            <span class="font-artisan text-base font-bold leading-snug block line-clamp-4">${book.title}</span>
-          </div>
-          <span class="text-[9px] uppercase tracking-wider opacity-75">${book.category}</span>
-        </div>`;
-    }
-
-    // Render Catalog Grid
-    function renderCatalog() {
-      let list = BOOKS.filter(b => {
-        const catOk = activeCategory === "All" || b.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const searchOk = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.isbn.toLowerCase().includes(q);
-        return catOk && searchOk;
-      });
-
-      if (sortBy === "price-low") list.sort((a, b) => a.price - b.price);
-      if (sortBy === "price-high") list.sort((a, b) => b.price - a.price);
-      if (sortBy === "rating") list.sort((a, b) => b.rating - a.rating);
-
-      document.getElementById("result-count").textContent = list.length;
-      const grid = document.getElementById("catalog-grid");
-      const empty = document.getElementById("empty-state");
-
-      if (list.length === 0) {
-        grid.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
-
-      empty.classList.add("hidden");
-      grid.innerHTML = list.map(book => {
-        const discountPct = book.oldPrice ? Math.round(((book.oldPrice - book.price) / book.oldPrice) * 100) : 0;
-        return `
-          <article class="product-card bg-surface border border-line rounded-2xl p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
-            <div>
-              <figure class="relative mb-4 bg-sand/60 rounded-xl p-5 flex items-center justify-center">
-                ${renderCoverHTML(book, "w-32 h-48")}
-                <span class="absolute top-2.5 left-2.5 text-[10px] font-semibold bg-surface/95 text-sage border border-line px-2 py-0.5 rounded-full shadow-xs">${book.format}</span>
-                ${discountPct ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold bg-terracotta text-white px-2 py-0.5 rounded-full">-${discountPct}%</span>` : ""}
-                <figcaption class="sr-only">Cover art for ${book.title} by ${book.author}</figcaption>
-              </figure>
-
-              <p class="text-[11px] font-semibold text-terracotta uppercase tracking-wider">${book.category}</p>
-              <h3 class="font-artisan text-lg font-bold text-ink leading-snug mt-0.5 line-clamp-1">${book.title}</h3>
-              <p class="text-xs text-muted">by ${book.author}</p>
-
-              <div class="flex items-center gap-1.5 mt-2 text-xs">
-                <span class="text-amberwarm font-bold">★ ${book.rating}</span>
-                <span class="text-muted">(${book.reviews})</span>
-              </div>
-
-              <p class="text-xs text-muted mt-2 line-clamp-2 leading-relaxed">${book.description}</p>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-line/70 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <div class="flex items-baseline gap-1.5">
-                  <span class="font-artisan text-lg font-bold text-ink">${formatPrice(book.price)}</span>
-                  ${book.oldPrice ? `<span class="text-xs text-muted line-through">${formatPrice(book.oldPrice)}</span>` : ""}
-                </div>
-                <a href="${book.goodreads}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sage hover:underline">
-                  Goodreads ↗
-                </a>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="openDetail(${book.id})" class="py-1.5 text-xs font-semibold text-ink bg-sand hover:bg-line/70 rounded-full transition-colors">
-                  View Details
-                </button>
-                <button type="button" onclick="addToCart(${book.id})" class="py-1.5 text-xs font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full transition-colors">
-                  Add to Cart
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    // Category, Search & Sort Controls
-    const CAT_PILL_STYLES = {
-      "All": "bg-[#d8efe3] text-ink border border-line hover:bg-[#c3e6d4]",
-      "Fiction": "bg-[#d8efe3] text-ink border border-line hover:bg-[#c3e6d4]",
-      "Sci-Fi & Fantasy": "bg-[#e5dbf7] text-[#2b1e4a] border border-[#b7a2de] hover:bg-[#d7c8f3]",
-      "Non-Fiction": "bg-[#f9e7c8] text-[#4a3010] border border-[#dfb575] hover:bg-[#f4d8ab]",
-      "Children's": "bg-[#f9dce2] text-[#541f2d] border border-[#de9fae] hover:bg-[#f3c6d0]",
-      "Rare & Vintage": "bg-[#d7ece8] text-[#17403a] border border-[#7bb5aa] hover:bg-[#c1e1db]",
-      "Bundles": "bg-[#ece4cc] text-[#3f3518] border border-[#c4b481] hover:bg-[#e2d5b2]"
-    };
-    function setCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach(btn => {
-        const active = btn.dataset.cat === cat;
-        btn.className = active
-          ? "cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-terracotta text-white shadow-sm transition-colors"
-          : `cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold ${CAT_PILL_STYLES[btn.dataset.cat] || "bg-surface text-ink border border-line"} transition-colors`;
-      });
-      renderCatalog();
-    }
-
-    document.querySelectorAll(".cat-pill").forEach(btn => btn.addEventListener("click", () => setCategory(btn.dataset.cat)));
-    document.getElementById("book-search").addEventListener("input", e => { searchQuery = e.target.value; renderCatalog(); });
-    document.getElementById("sort-select").addEventListener("change", e => { sortBy = e.target.value; renderCatalog(); });
-    document.getElementById("reset-filters-btn").addEventListener("click", () => {
-      document.getElementById("book-search").value = "";
-      searchQuery = "";
-      setCategory("All");
-    });
-
-    // Cart Logic
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      document.getElementById("checkout-msg").classList.add("hidden");
-      updateCart();
-      const b = BOOKS.find(x => x.id === id);
-      showToast(`Added "${b.title}" to cart`);
-    }
-
-    function changeQty(id, delta) {
-      if (!cart[id]) return;
-      cart[id] += delta;
-      if (cart[id] <= 0) delete cart[id];
-      updateCart();
-    }
-
-    function updateCart() {
-      const entries = Object.entries(cart);
-      const count = entries.reduce((s, [, q]) => s + q, 0);
-      document.getElementById("cart-count-badge").textContent = count;
-
-      const wrap = document.getElementById("cart-items");
-      if (entries.length === 0) {
-        wrap.innerHTML = `<div class="text-center py-14 text-muted text-sm"><p class="font-artisan text-lg text-ink">Your bag is empty</p><p class="mt-1">Explore our indie shelves and add a book.</p></div>`;
-        document.getElementById("cart-subtotal").textContent = "$0.00";
-        document.getElementById("cart-tax").textContent = "$0.00";
-        document.getElementById("cart-total").textContent = "$0.00";
-        document.getElementById("checkout-btn").disabled = true;
-        return;
-      }
-
-      let subtotal = 0;
-      wrap.innerHTML = entries.map(([id, qty]) => {
-        const b = BOOKS.find(x => x.id === Number(id));
-        const line = b.price * qty;
-        subtotal += line;
-        return `
-          <div class="flex gap-3 bg-surface border border-line rounded-2xl p-3">
-            <div class="w-12 h-16 shrink-0 rounded-r bg-gradient-to-br ${b.gradient} overflow-hidden">
-              ${b.coverDataUrl ? `<img src="${b.coverDataUrl}" alt="" class="w-full h-full object-cover" />` : ""}
-            </div>
-            <div class="flex-1 min-w-0">
-              <h3 class="font-artisan text-sm font-bold text-ink truncate">${b.title}</h3>
-              <p class="text-[11px] text-muted">${b.format} &bull; ${formatPrice(b.price)}</p>
-              <div class="flex items-center justify-between mt-2">
-                <div class="inline-flex items-center border border-line rounded-full bg-sand/60">
-                  <button type="button" onclick="changeQty(${b.id}, -1)" class="px-2.5 py-0.5 text-xs font-bold hover:bg-line/60 rounded-l-full">&minus;</button>
-                  <span class="px-2 text-xs font-semibold">${qty}</span>
-                  <button type="button" onclick="changeQty(${b.id}, 1)" class="px-2.5 py-0.5 text-xs font-bold hover:bg-line/60 rounded-r-full">+</button>
-                </div>
-                <span class="text-xs font-bold text-ink">${formatPrice(line)}</span>
-              </div>
-            </div>
-          </div>`;
-      }).join("");
-
-      const tax = subtotal * 0.05;
-      document.getElementById("cart-subtotal").textContent = formatPrice(subtotal);
-      document.getElementById("cart-tax").textContent = formatPrice(tax);
-      document.getElementById("cart-total").textContent = formatPrice(subtotal + tax);
-      document.getElementById("checkout-btn").disabled = false;
-    }
-
-    const cartDrawer = document.getElementById("cart-drawer");
-    const cartBackdrop = document.getElementById("cart-backdrop");
-    function openCart() {
-      cartBackdrop.classList.remove("hidden");
-      cartDrawer.classList.remove("translate-x-full");
-      document.getElementById("open-cart-btn").setAttribute("aria-expanded", "true");
-    }
-    function closeCart() {
-      cartBackdrop.classList.add("hidden");
-      cartDrawer.classList.add("translate-x-full");
-      document.getElementById("open-cart-btn").setAttribute("aria-expanded", "false");
-    }
-    document.getElementById("open-cart-btn").addEventListener("click", openCart);
-    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
-    cartBackdrop.addEventListener("click", closeCart);
-    document.getElementById("checkout-btn").addEventListener("click", () => {
-      cart = {};
-      updateCart();
-      document.getElementById("checkout-msg").classList.remove("hidden");
-    });
-
-    // Book Detail Modal
-    const detailModal = document.getElementById("detail-modal");
+<!-- ... existing code ... -->
     function openDetail(id) {
       const b = BOOKS.find(x => x.id === id);
       if (!b) return;
+      const driveInfo = b.driveFileId
+        ? { previewUrl: b.drivePreviewUrl, downloadUrl: b.driveDownloadUrl }
+        : parseGoogleDriveUrl(b.driveUrl || "");
+      const driveActionsHTML = driveInfo
+        ? `<div class="flex flex-wrap gap-2 pt-3 border-t border-line/70">
+             <button type="button" onclick="openPdfPreview(${b.id})" class="flex-1 min-w-[140px] py-2 px-4 text-xs font-semibold text-goldcream bg-sage hover:bg-pine rounded-full shadow-xs transition-colors">
+               Preview PDF &#128196;
+             </button>
+             <a href="${driveInfo.downloadUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] text-center py-2 px-4 text-xs font-semibold text-ink bg-butter hover:bg-amberwarm/40 border border-amberwarm/70 rounded-full shadow-xs transition-colors">
+               Download from Drive &#8595;
+             </a>
+           </div>`
+        : "";
       document.getElementById("detail-content").innerHTML = `
         <div class="flex flex-col sm:flex-row gap-6">
           <figure class="shrink-0 mx-auto sm:mx-0">
@@ -1104,6 +157,8 @@
               <div><dt class="text-muted">Goodreads</dt><dd class="mt-0.5"><a href="${b.goodreads}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sage hover:underline">View Reviews ↗</a></dd></div>
             </dl>
 
+            ${driveActionsHTML}
+
             <div class="flex items-center justify-between pt-3 border-t border-line">
               <div>
                 <span class="font-artisan text-2xl font-bold text-ink">${formatPrice(b.price)}</span>
@@ -1125,34 +180,33 @@
     document.getElementById("close-detail-btn").addEventListener("click", closeDetail);
     detailModal.addEventListener("click", e => { if (e.target === detailModal) closeDetail(); });
 
-    // =================================================================
-    // AUTO PDF UPLOAD & SELLER STUDIO LOGIC
-    // =================================================================
-    const uploadModal = document.getElementById("upload-modal");
-    const dropZone = document.getElementById("drop-zone");
-    const pdfInput = document.getElementById("pdf-input");
-    const coverInput = document.getElementById("cover-input");
-
-    function openUploadModal() {
-      uploadModal.classList.remove("hidden");
-      uploadModal.classList.add("flex");
+    // Google Drive PDF Preview Modal Controls
+    const pdfPreviewModal = document.getElementById("pdf-preview-modal");
+    const pdfPreviewIframe = document.getElementById("pdf-preview-iframe");
+    function openPdfPreview(id) {
+      const b = BOOKS.find(x => x.id === id);
+      if (!b) return;
+      const driveInfo = b.driveFileId
+        ? { previewUrl: b.drivePreviewUrl, downloadUrl: b.driveDownloadUrl }
+        : parseGoogleDriveUrl(b.driveUrl || "");
+      if (!driveInfo) {
+        showToast("No Google Drive PDF link attached to this book.");
+        return;
+      }
+      document.getElementById("pdf-preview-title").textContent = `${b.title} — PDF Preview`;
+      document.getElementById("pdf-preview-download-link").href = driveInfo.downloadUrl;
+      pdfPreviewIframe.src = driveInfo.previewUrl;
+      pdfPreviewModal.classList.remove("hidden");
+      pdfPreviewModal.classList.add("flex");
     }
-    function closeUploadModal() {
-      uploadModal.classList.add("hidden");
-      uploadModal.classList.remove("flex");
+    function closePdfPreview() {
+      pdfPreviewModal.classList.add("hidden");
+      pdfPreviewModal.classList.remove("flex");
+      pdfPreviewIframe.src = "";
     }
-    document.getElementById("open-upload-btn").addEventListener("click", openUploadModal);
-    document.getElementById("close-upload-btn").addEventListener("click", closeUploadModal);
-    uploadModal.addEventListener("click", e => { if (e.target === uploadModal) closeUploadModal(); });
-
-    // Live Cover Preview Sync
-    document.getElementById("f-title").addEventListener("input", e => {
-      document.getElementById("preview-title").textContent = e.target.value || "Your Book Title";
-    });
-    document.getElementById("f-author").addEventListener("input", e => {
-      document.getElementById("preview-author").textContent = e.target.value || "Author Name";
-    });
-
+    document.getElementById("close-pdf-preview-btn").addEventListener("click", closePdfPreview);
+    pdfPreviewModal.addEventListener("click", e => { if (e.target === pdfPreviewModal) closePdfPreview(); });
+<!-- ... existing code ... -->
     // Custom Cover Image Upload
     coverInput.addEventListener("change", e => {
       const file = e.target.files[0];
@@ -1165,80 +219,37 @@
       reader.readAsDataURL(file);
     });
 
-    // Drag & Drop Events
-    dropZone.addEventListener("click", () => pdfInput.click());
-    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("border-terracotta", "bg-sand/40"); });
-    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("border-terracotta", "bg-sand/40"));
-    dropZone.addEventListener("drop", e => {
-      e.preventDefault();
-      dropZone.classList.remove("border-terracotta", "bg-sand/40");
-      if (e.dataTransfer.files[0]) handlePDFFile(e.dataTransfer.files[0]);
-    });
-    pdfInput.addEventListener("change", e => {
-      if (e.target.files[0]) handlePDFFile(e.target.files[0]);
+    // Live Optional Cover URL Preview
+    document.getElementById("f-cover-url").addEventListener("input", e => {
+      const url = e.target.value.trim();
+      if (url && !uploadedCoverDataUrl) {
+        document.getElementById("cover-preview-box").innerHTML = `<img src="${url}" alt="Cover URL preview" class="w-full h-full object-cover rounded-r-lg rounded-l-sm" />`;
+      }
     });
 
-    function handlePDFFile(file) {
-      const status = document.getElementById("pdf-file-status");
-      const wrap = document.getElementById("extract-progress-wrap");
-      const bar = document.getElementById("extract-bar");
-      const pct = document.getElementById("extract-pct");
-      const step = document.getElementById("extract-step-label");
-
-      wrap.classList.remove("hidden");
-      status.textContent = `Selected: ${file.name}`;
-
-      let progress = 0;
-      const timer = setInterval(() => {
-        progress += 20;
-        bar.style.width = `${progress}%`;
-        pct.textContent = `${progress}%`;
-        if (progress === 40) step.textContent = "Parsing title & author from filename...";
-        if (progress === 80) step.textContent = "Estimating pages, price & Goodreads link...";
-        if (progress >= 100) {
-          clearInterval(timer);
-          step.textContent = "Metadata extracted! Review below.";
-          populateFieldsFromPDF(file);
-        }
-      }, 150);
-    }
-
-    function populateFieldsFromPDF(file) {
-      const rawName = file.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
-      const parts = rawName.split(/\s+by\s+/i);
-      const title = (parts[0] || "Untitled Indie Book").replace(/\b\w/g, c => c.toUpperCase());
-      const author = (parts[1] || "Indie Author").replace(/\b\w/g, c => c.toUpperCase());
-
-      const sizeMB = Math.max(0.4, file.size / (1024 * 1024)).toFixed(1);
-      const estPages = Math.min(620, Math.max(64, Math.round(Number(sizeMB) * 58)));
-      const suggestedPrice = Math.min(29.99, Math.max(9.99, 7.99 + estPages * 0.03)).toFixed(2);
-      const grUrl = `https://www.goodreads.com/search?q=${encodeURIComponent(title + " " + author)}`;
-
-      document.getElementById("f-title").value = title;
-      document.getElementById("f-author").value = author;
-      document.getElementById("f-size").value = `${sizeMB} MB`;
-      document.getElementById("f-pages").value = estPages;
-      document.getElementById("f-price").value = suggestedPrice;
-      document.getElementById("f-rating").value = "4.8";
-      document.getElementById("f-goodreads").value = grUrl;
-      document.getElementById("f-desc").value = `Discover "${title}" by ${author}—now available at Wonder World Book Store as an instant, DRM-free PDF download (${estPages} pages, ${sizeMB} MB).`;
-
-      document.getElementById("preview-title").textContent = title;
-      document.getElementById("preview-author").textContent = author;
-      showToast("Auto-extracted metadata from PDF!");
-    }
-
-    // Publish New Book Live
-    document.getElementById("upload-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const title = document.getElementById("f-title").value.trim();
-      const author = document.getElementById("f-author").value.trim();
-      const category = document.getElementById("f-category").value;
-      const price = parseFloat(document.getElementById("f-price").value) || 14.99;
-      const rating = parseFloat(document.getElementById("f-rating").value) || 4.8;
-      const pages = parseInt(document.getElementById("f-pages").value, 10) || 240;
-      const pdfSize = document.getElementById("f-size").value.trim() || "3.5 MB";
+    // Live Google Drive Share Link Parser Feedback
+    document.getElementById("f-drive-url").addEventListener("input", e => {
+      const badge = document.getElementById("drive-parse-badge");
+      const val = e.target.value.trim();
+      if (!val) {
+        badge.classList.add("hidden");
+        return;
+      }
+      const parsed = parseGoogleDriveUrl(val);
+      badge.classList.remove("hidden");
+      if (parsed) {
+        badge.textContent = `✓ Drive ID detected: ${parsed.fileId.slice(0, 10)}...`;
+        badge.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400";
+      } else {
+        badge.textContent = "Invalid Google Drive link format";
+        badge.className = "text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-400";
+      }
+    });
+<!-- ... existing code ... -->
       const goodreads = document.getElementById("f-goodreads").value.trim() || `https://www.goodreads.com/search?q=${encodeURIComponent(title)}`;
+      const driveUrl = document.getElementById("f-drive-url").value.trim();
+      const driveParsed = parseGoogleDriveUrl(driveUrl);
+      const coverUrlInput = document.getElementById("f-cover-url").value.trim();
       const description = document.getElementById("f-desc").value.trim();
 
       const newBook = {
@@ -1250,7 +261,7 @@
         oldPrice: null,
         rating,
         reviews: 1,
-        format: "Instant PDF",
+        format: driveParsed ? "Google Drive PDF" : "Instant PDF",
         pages,
         pdfSize,
         isbn: `978-1-9900-${Math.floor(1000 + Math.random() * 8999)}-0`,
@@ -1258,57 +269,25 @@
         gradient: "from-[#D95D39] to-[#7F2F1B]",
         goodreads,
         description,
-        coverDataUrl: uploadedCoverDataUrl
+        coverDataUrl: uploadedCoverDataUrl || coverUrlInput || null,
+        driveUrl: driveParsed ? driveParsed.shareUrl : "",
+        driveFileId: driveParsed ? driveParsed.fileId : "",
+        drivePreviewUrl: driveParsed ? driveParsed.previewUrl : "",
+        driveDownloadUrl: driveParsed ? driveParsed.downloadUrl : "",
+        isCustom: true
       };
 
       BOOKS.unshift(newBook);
+      persistCustomBooks();
       uploadedCoverDataUrl = null;
       document.getElementById("upload-form").reset();
+      document.getElementById("drive-parse-badge").classList.add("hidden");
       document.getElementById("extract-progress-wrap").classList.add("hidden");
-      document.getElementById("pdf-file-status").textContent = "Simulated auto-extraction reads filename, size, and suggests price, pages & description.";
-      document.getElementById("cover-preview-box").innerHTML = `
-        <span id="preview-author" class="text-[10px] uppercase tracking-widest opacity-90 truncate">Author Name</span>
-        <div class="border-t border-b border-white/30 py-3">
-          <span id="preview-title" class="font-artisan text-base font-bold leading-snug block line-clamp-4">Your Book Title</span>
-        </div>
-        <span class="text-[9px] uppercase tracking-wider opacity-80">Wonder World PDF</span>`;
-
-      setCategory("All");
-      updateJSONLD();
-      closeUploadModal();
-      showToast(`Published "${title}" & updated AEO JSON-LD!`);
-    });
-
-    // AEO & Semantic Inspector
-    const inspectorModal = document.getElementById("inspector-modal");
-    function openInspector() {
-      document.getElementById("schema-preview").textContent = document.getElementById("aeo-jsonld").textContent;
-      inspectorModal.classList.remove("hidden");
-      inspectorModal.classList.add("flex");
-    }
-    function closeInspector() {
-      inspectorModal.classList.add("hidden");
-      inspectorModal.classList.remove("flex");
-    }
-    document.getElementById("open-inspector-btn").addEventListener("click", openInspector);
-    document.getElementById("close-inspector-btn").addEventListener("click", closeInspector);
-    inspectorModal.addEventListener("click", e => { if (e.target === inspectorModal) closeInspector(); });
-
-    document.getElementById("copy-schema-btn").addEventListener("click", () => {
-      const pre = document.getElementById("schema-preview");
-      const range = document.createRange();
-      range.selectNode(pre);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      document.execCommand("copy");
-      sel.removeAllRanges();
-      showToast("JSON-LD copied to clipboard");
-    });
-
+<!-- ... existing code ... -->
     // Escape key closes modals/drawer (ANAs)
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
+        closePdfPreview();
         closeCart();
         closeDetail();
         closeUploadModal();
@@ -1317,6 +296,7 @@
     });
 
     // Initialize Storefront
+    loadSavedBooks();
     updateJSONLD();
     renderCatalog();
     updateCart();
